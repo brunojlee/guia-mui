@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia Completo: Next.js 15 + Material UI v7 + Material Design 3</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <span class="material-icons">auto_stories</span>
+                <h1>Guia Next.js 15 + MUI v7</h1>
+            </div>
+            <nav class="header__nav">
+                <button class="btn btn--secondary btn--sm" id="themeToggle">
+                    <span class="material-icons">dark_mode</span>
+                </button>
+                <button class="btn btn--secondary btn--sm" id="searchToggle">
+                    <span class="material-icons">search</span>
+                </button>
+                <button class="btn btn--outline btn--sm mobile-menu-toggle" id="mobileMenuToggle">
+                    <span class="material-icons">menu</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Modal -->
+    <div class="modal hidden" id="searchModal">
+        <div class="modal__backdrop" id="searchModalBackdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <h3>Buscar no Guia</h3>
+                <button class="btn btn--secondary btn--sm" id="closeSearch">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="modal__body">
+                <input type="text" class="form-control" id="searchInput" placeholder="Digite para buscar...">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__header">
+                <h3>Conteúdo</h3>
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">0% completo</span>
+                </div>
+            </div>
+            <nav class="sidebar__nav">
+                <ul class="nav-list" id="navList">
+                    <!-- Navigation items will be populated by JavaScript -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs" id="breadcrumbs">
+                <span class="breadcrumb-item">Home</span>
+                <span class="breadcrumb-separator">></span>
+                <span class="breadcrumb-item active" id="currentBreadcrumb">Introdução</span>
+            </nav>
+
+            <!-- Content Sections -->
+            <div class="content-wrapper">
+                <!-- Welcome Section -->
+                <section class="welcome-section" id="welcome">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">
+                            <span class="material-icons">rocket_launch</span>
+                        </div>
+                        <h1>Guia Completo: Next.js 15 + Material UI v7</h1>
+                        <p class="welcome-subtitle">Aprenda a criar aplicações modernas com as tecnologias mais avançadas do ecossistema React</p>
+                        <div class="welcome-actions">
+                            <button class="btn btn--primary btn--lg" onclick="navigateToSection('intro')">
+                                Começar Agora
+                            </button>
+                            <button class="btn btn--outline btn--lg" onclick="navigateToSection('overview')">
+                                Visão Geral
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Dynamic Content Sections -->
+                <div id="sectionsContainer">
+                    <!-- Sections will be populated by JavaScript -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top hidden" id="backToTop">
+        <span class="material-icons">keyboard_arrow_up</span>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer__container">
+            <div class="footer__content">
+                <div class="footer__section">
+                    <h4>Sobre este Guia</h4>
+                    <p>Guia didático completo para desenvolvimento moderno com Next.js 15, Material UI v7 e Material Design 3.</p>
+                </div>
+                <div class="footer__section">
+                    <h4>Links Úteis</h4>
+                    <ul>
+                        <li><a href="https://nextjs.org/docs" target="_blank">Next.js Docs</a></li>
+                        <li><a href="https://mui.com/" target="_blank">Material UI</a></li>
+                        <li><a href="https://m3.material.io/" target="_blank">Material Design 3</a></li>
+                    </ul>
+                </div>
+                <div class="footer__section">
+                    <h4>Progresso</h4>
+                    <div class="footer-progress">
+                        <div class="progress-levels">
+                            <div class="level-item">
+                                <span class="level-icon">📚</span>
+                                <span>Iniciante</span>
+                            </div>
+                            <div class="level-item">
+                                <span class="level-icon">🚀</span>
+                                <span>Intermediário</span>
+                            </div>
+                            <div class="level-item">
+                                <span class="level-icon">⭐</span>
+                                <span>Avançado</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2025 Guia Next.js + Material UI. Desenvolvido com ❤️ para a comunidade.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-jsx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
